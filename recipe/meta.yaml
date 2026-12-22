@@ -1,17 +1,17 @@
-{% set version = "2026.2.0" %}
+{% set version = "2026.3.0" %}
 # work-around for https://github.com/conda/conda-build/issues/5443
 {% set intel_build_number = "dummy" %}
-{% set intel_build_number = "863" %}   # [linux]
-{% set intel_build_number = "864" %}   # [win]
+{% set intel_build_number = "625" %}   # [linux]
+{% set intel_build_number = "626" %}   # [win]
 
-{% set oneccl_version = "2022.2.0" %}
-{% set oneccl_build_number = "433" %}
+{% set oneccl_version = "2022.3.0" %}
+{% set oneccl_build_number = "300" %}
 
 {% set tbb_version_major = "2023" %}
 
-{% set umf_version = "1.2.0" %}
-{% set umf_build_number = "116" %}   # [linux]
-{% set umf_build_number = "117" %}   # [win]
+{% set umf_version = "1.3.0" %}
+{% set umf_build_number = "129" %}   # [linux]
+{% set umf_build_number = "130" %}   # [win]
 
 {% set intel_ch = "https://software.repos.intel.com/python/conda" %}
 
@@ -33,46 +33,46 @@ source:
   # Is there a better way to specify skipping the source if it does not exist? (so it matches 'skip: True' selectors)
   - url: {{ intel_ch }}/{{ target_platform }}/ifx_impl_{{ target_platform }}-{{ version }}-intel_{{ intel_build_number }}.conda  # [linux64 or win64]
     folder: ifx_impl_{{ target_platform }}  # [linux64 or win64]
-    sha256: 43736c3a8831bdac771a74784f832ac9c64fa6794aedd6ee3c0a218753ac7b3a  # [linux64]
+    sha256: 18393cea3bb16cc205f1868625273973c6d7ce2484ae2910a1a2c185042abcf9  # [linux64]
   - url: {{ intel_ch }}/{{ target_platform }}/ifx_{{ target_platform }}-{{ version }}-intel_{{ intel_build_number }}.conda  # [linux64 or win64]
     folder: ifx_{{ target_platform }}  # [linux64 or win64]
-    sha256: fc46baef96272a4bf66f1db5d21e5c5a1a7c241927c2d9b4976ba8c2f5e0e0d6  # [linux64]
+    sha256: e727a2d230da0019527afd8cf85004f513cfb2b19c37d2d29f6dbaa9a32a58aa  # [linux64]
   - url: {{ intel_ch }}/{{ target_platform }}/intel-cmplr-lic-rt-{{ version }}-intel_{{ intel_build_number }}.conda
     folder: intel-cmplr-lic-rt
-    sha256: 75ffce0f5dd4236da23ab2d27bdd56f6665c3c0a259d0eea0f2cb6f670f40e28  # [linux64]
+    sha256: 4f90bc189b331b93b314b531226cadc8194a637759a84032243ed77aecdcd11b  # [linux64]
   - url: {{ intel_ch }}/{{ target_platform }}/intel-cmplr-lib-rt-{{ version }}-intel_{{ intel_build_number }}.conda
     folder: intel-cmplr-lib-rt
-    sha256: 67ab584b5e1143cc6d988340f36eeb532c7659e5c6485cb93f68ad2b0bdf6479  # [linux64]
+    sha256: 74eb368ecb09a69a7889a46cdc75229b8865404042efeeae1d5aafd4328ea77c  # [linux64]
   - url: {{ intel_ch }}/{{ target_platform }}/intel-cmplr-lib-ur-{{ version }}-intel_{{ intel_build_number }}.conda
     folder: intel-cmplr-lib-ur
-    sha256: 44234982702d073d487b04bcbaf93131b9678e23851c5eab0ee7e984875a2a43  # [linux64]
+    sha256: bf7b7c75cdf79d11616b218875bc377162ba7b5c866f0939cb8decade31a5525  # [linux64]
   - url: {{ intel_ch }}/{{ target_platform }}/intel-sycl-rt-{{ version }}-intel_{{ intel_build_number }}.conda
     folder: intel-sycl-rt
-    sha256: f04af77bc105465be86be2f79ed4b09c2e708480348da3fa863dbc31c94ec378  # [linux64]
+    sha256: b273a8a681f2583eaf0d8464f9e62669a8bd2f30301d7543dbe3265abcf531bf  # [linux64]
   - url: {{ intel_ch }}/{{ target_platform }}/intel-fortran-rt-{{ version }}-intel_{{ intel_build_number }}.conda
     folder: intel-fortran-rt
-    sha256: 4dc9cdb183cbbb929ee69407ec189b0a6bd803bf4b45566fc0fce954c4d5833a  # [linux64]
+    sha256: 63aee9accb5279fe15c2d94eb46e6a66fef5919ed8e96b0a4829591db0476fc4  # [linux64]
   - url: {{ intel_ch }}/{{ target_platform }}/intel-opencl-rt-{{ version }}-intel_{{ intel_build_number }}.conda  # [linux64 or win64]
     folder: intel-opencl-rt  # [linux64 or win64]
-    sha256: 4330fecfa277d941ecc261c2ed33cd690d4eec28f593d828a6afb85b1f35cdb2  # [linux64]
+    sha256: 9634e30a461ec7168b76885db50879a1fb5becf0c35eb2b780c6c3c7f002dfac  # [linux64]
   - url: {{ intel_ch }}/{{ target_platform }}/dpcpp-cpp-rt-{{ version }}-intel_{{ intel_build_number }}.conda  # [not win32]
     folder: dpcpp-cpp-rt  # [not win32]
-    sha256: 60fdd8f2117cfb75cfc08f37a10557297069d81b02c137d6a6e67edff63314d5  # [linux64]
+    sha256: 73425983cf1d85496a5779ce4f83fa96007ad31fd1b919428c3ab64f2fea2e8c  # [linux64]
   - url: {{ intel_ch }}/{{ target_platform }}/dpcpp_impl_{{ target_platform }}-{{ version }}-intel_{{ intel_build_number }}.conda  # [linux64 or win64]
     folder: dpcpp_impl_{{ target_platform }}  # [linux64 or win64]
-    sha256: c6d6a384c79ccbc1e4808e7dc5d4257d843a90439c2f52c1af548084c30cd5e0  # [linux64]
+    sha256: 926bd672b3daff16950d3343834a155ee9b38e09e7f87e326f9f74c1a0d0a123  # [linux64]
   - url: {{ intel_ch }}/{{ target_platform }}/dpcpp_{{ target_platform }}-{{ version }}-intel_{{ intel_build_number }}.conda  # [linux64 or win64]
     folder: dpcpp_{{ target_platform }}  # [linux64 or win64]
-    sha256: d9f95ab18d3b581222a86b8a9f09337081f8b2f478034e28eebf70a3b7c05ed6  # [linux64]
+    sha256: dec34e6a8eded6aba070bd9acecd4baa3cbabe0bc462fd7c2f1ff5b6a90fa9a2  # [linux64]
   - url: {{ intel_ch }}/{{ target_platform }}/oneccl-devel-{{ oneccl_version }}-intel_{{ oneccl_build_number }}.conda  # [linux64]
     folder: oneccl-devel  # [linux64]
-    sha256: 87c0a44235051627baa0a5c2632126ab9e756f870247c67fac72894eeea098f5  # [linux64]
+    sha256: 65b880d8ac1a612e77c53d2d57e64daa14f0a92c59d455e44ce602a076f63550  # [linux64]
   - url: {{ intel_ch }}/{{ target_platform }}/umf-{{ umf_version }}-intel_{{ umf_build_number }}.conda  # [linux64 or win64]
     folder: umf  # [linux64 or win64]
-    sha256: c03620790e30221f2087fbc843c7a40c2bbe38c1c3ffb6b48b997b8607d1807b  # [linux64]
+    sha256: e339d9106bf5771aef8d9d9ed945dd1e3dc885d86c7f6ebd00814bb747f73ea1  # [linux64]
   - url: {{ intel_ch }}/{{ target_platform }}/compiler_shared-{{ version }}-intel_{{ intel_build_number }}.conda  # [linux64 or win64]
     folder: compiler_shared  # [linux64 or win64]
-    sha256: 4d4c1e6ef39d7db2b486f5c6e2a383ca8a906954d25a0c494f33375c9ba0218a  # [linux64]
+    sha256: e279b3965acda57400c41c77b02af8c205084857b77511a5340e6de8b00581ba  # [linux64]
 
 build:
   number: {{ build_number }}
